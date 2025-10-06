@@ -1,0 +1,14 @@
+[
+  {
+    "id": 1,
+    "title": "Första noten",
+    "body": "Hej!",
+    "favorite": false
+  },
+  {
+    "id": 2,
+    "title": "Andra noten",
+    "body": "Andra",
+    "favorite": false
+  }
+]

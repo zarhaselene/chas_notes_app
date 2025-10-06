@@ -1,0 +1,1 @@
+import{m as a,o as n,j as s}from"./main-vgcIXAhV.js";import{u as t}from"./useSuspenseQuery-XZFguvfh.js";function c(){const r=a.useParams(),e=t(n(r.userId)).data;return s.jsxs("div",{className:"space-y-2",children:[s.jsx("h4",{className:"text-xl font-bold underline",children:e.name}),s.jsx("div",{className:"text-sm",children:e.email})]})}export{c as component};
