@@ -54,6 +54,7 @@ function NoteComponent() {
     onSettled: () => {
       qc.invalidateQueries({ queryKey: ["notes"] });
       qc.invalidateQueries({ queryKey: ["notes", noteId] });
+      navigate({ to: "/notes" });
     },
   });
 
