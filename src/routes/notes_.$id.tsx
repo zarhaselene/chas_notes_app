@@ -66,49 +66,59 @@ function NoteComponent() {
   });
 
   return (
-    <div className="space-y-2">
-      <h4 className="text-xl font-bold">Edit Note</h4>
+    <div className="max-w-4xl mx-auto px-4 py-8">
+      <div className="bg-white dark:bg-gray-800 rounded-lg border p-6 shadow-sm space-y-4">
+        <div className="flex items-start justify-between">
+          <div>
+            <h4 className="text-xl font-bold">Edit Note</h4>
+            <div className="text-sm text-gray-500">ID: {noteId}</div>
+          </div>
+        </div>
 
-      <div>
-        <input
-          value={title}
-          onChange={(e) => setTitle(e.target.value)}
-          className="border p-1"
-        />
-      </div>
+        <div>
+          <label className="block text-sm font-medium mb-1">Title</label>
+          <input
+            value={title}
+            onChange={(e) => setTitle(e.target.value)}
+            className="w-full border rounded px-3 py-2 bg-transparent"
+          />
+        </div>
 
-      <div>
-        <textarea
-          value={body}
-          onChange={(e) => setBody(e.target.value)}
-          className="border p-1"
-        />
-      </div>
+        <div>
+          <label className="block text-sm font-medium mb-1">Body</label>
+          <textarea
+            value={body}
+            onChange={(e) => setBody(e.target.value)}
+            className="w-full border rounded px-3 py-2 bg-transparent h-40"
+          />
+        </div>
 
-      <div className="flex gap-2">
-        <button
-          onClick={() =>
-            updateMutation.mutate({ id: noteId, patch: { title, body } })
-          }
-          className="px-3 py-1 bg-green-600 text-white"
-          disabled={updateMutation.status === "pending"}
-        >
-          {updateMutation.status === "pending" ? "Saving..." : "Save"}
-        </button>
+        <div className="flex gap-2">
+          <button
+            onClick={() =>
+              updateMutation.mutate({ id: noteId, patch: { title, body } })
+            }
+            className="px-4 py-2 bg-green-600 text-white rounded"
+            disabled={updateMutation.status === "pending"}
+          >
+            {updateMutation.status === "pending" ? "Saving..." : "Save"}
+          </button>
 
-        <button
-          onClick={() => deleteMutation.mutate(noteId)}
-          className="px-3 py-1 bg-red-600 text-white"
-          disabled={deleteMutation.status === "pending"}
-        >
-          {deleteMutation.status === "pending" ? "Deleting..." : "Delete"}
-        </button>
-      </div>
+          <button
+            onClick={() => deleteMutation.mutate(noteId)}
+            className="px-4 py-2 bg-red-600 text-white rounded"
+            disabled={deleteMutation.status === "pending"}
+          >
+            {deleteMutation.status === "pending" ? "Deleting..." : "Delete"}
+          </button>
 
-      <div>
-        <Link to="/notes" className="text-blue-800 hover:text-blue-600">
-          Back
-        </Link>
+          <Link
+            to="/notes"
+            className="px-3 py-2 text-sm text-blue-800 hover:text-blue-600 self-center"
+          >
+            Back
+          </Link>
+        </div>
       </div>
     </div>
   );
