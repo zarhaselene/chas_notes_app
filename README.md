@@ -1,72 +1,93 @@
-# Welcome to TanStack.com!
+# Notes App - TanStack Start + MySQL & Drizzle
 
-This site is built with TanStack Router!
+Fullstack Notes App with TanStack Start, TanStack Query, MySQL & Drizzle ORM
 
-- [TanStack Router Docs](https://tanstack.com/router)
+## Project Overview
 
-It's deployed automagically with Netlify!
+This project was built in two phases as part of a fullstack development workshop series.
 
-- [Netlify](https://netlify.com/)
+## Phase 1: TanStack Start + TanStack Query
 
-## Development
+**Fullstack Notes App with TanStack Start + TanStack Query**
 
-From your terminal:
+In this workshop we build a small notes app with TanStack Start and TanStack Query.
+The notes are saved in a JSON file on the server.
 
-```sh
-pnpm install
-pnpm dev
-```
+### You will practice:
 
-This starts your app in development mode, rebuilding assets on file changes.
+- Loading data with loader + ensureQueryData
+- Using useSuspenseQuery to consume cache
+- Create/update/delete with useMutation
+- Comparing invalidateQueries and optimistic updates
+- Building multiple routes (/notes, /notes/$id)
+- Handling simple errors (404, validation errors)
 
-## Editing and previewing the docs of TanStack projects locally
+### Goals - Phase 1
 
-The documentations for all TanStack projects except for `React Charts` are hosted on [https://tanstack.com](https://tanstack.com), powered by this TanStack Router app.
-In production, the markdown doc pages are fetched from the GitHub repos of the projects, but in development they are read from the local file system.
+After the workshop you should be able to:
 
-Follow these steps if you want to edit the doc pages of a project (in these steps we'll assume it's [`TanStack/form`](https://github.com/tanstack/form)) and preview them locally :
+- Read and hydrate data with the Query cache on the server side
+- Build routes for list and detail pages
+- Make mutations and rollback on errors
+- Use optimistic updates for a fast UI
 
-1. Create a new directory called `tanstack`.
+## Phase 2: Drizzle + MySQL Integration
 
-```sh
-mkdir tanstack
-```
+**Workshop: Notes App with Drizzle + MySQL**
 
-2. Enter the directory and clone this repo and the repo of the project there.
+In this workshop you build upon last week's Notes App.
+Previously the data was saved in a JSON file.
+Now you should upgrade the app to use a MySQL database via Drizzle ORM.
 
-```sh
-cd tanstack
-git clone git@github.com:TanStack/tanstack.com.git
-git clone git@github.com:TanStack/form.git
-```
+### Goals - Phase 2
 
-> [!NOTE]
-> Your `tanstack` directory should look like this:
->
-> ```
-> tanstack/
->    |
->    +-- form/
->    |
->    +-- tanstack.com/
-> ```
+After the workshop you should be able to:
 
-> [!WARNING]
-> Make sure the name of the directory in your local file system matches the name of the project's repo. For example, `tanstack/form` must be cloned into `form` (this is the default) instead of `some-other-name`, because that way, the doc pages won't be found.
+- Connect to a MySQL database with Drizzle
+- Run migrations and understand the difference between push and generate
+- Write CRUD functions (Create, Read, Update, Delete) with Drizzle
+- Call server functions via TanStack Start and handle the data in the UI with React Query
 
-3. Enter the `tanstack/tanstack.com` directory, install the dependencies and run the app in dev mode:
+### Assignment
 
-```sh
-cd tanstack.com
-pnpm i
-# The app will run on https://localhost:3000 by default
-pnpm dev
-```
+Update the Notes App from last week, but:
 
-4. Now you can visit http://localhost:3000/form/latest/docs/overview in the browser and see the changes you make in `tanstack/form/docs`.
+- Replace file-based storage with Drizzle + MySQL
+  - Use a `notes` table with columns: `id`, `title`, `content`, `createdAt`
+  - Set up `drizzle.config.ts`, `schema.ts` and run migrations
 
-> [!NOTE]
-> The updated pages need to be manually reloaded in the browser.
+- Implement full CRUD
+  It should be possible to:
+  - Create new notes
+  - Read and list notes
+  - Update existing notes
+  - Delete notes
 
-> [!WARNING]
-> You will need to update the `docs/config.json` file (in the project's repo) if you add a new doc page!
+## Tech Stack
+
+- **Frontend Framework**: TanStack Start
+- **Data Fetching**: TanStack Query
+- **Database**: MySQL
+- **ORM**: Drizzle
+- **Styling**: Tailwind CSS
+- **Language**: TypeScript
+
+## Database Schema
+
+The `notes` table includes:
+
+- `id` - Primary key (auto-increment)
+- `title` - Note title (string)
+- `content` - Note content (text)
+- `createdAt` - Timestamp when note was created
+
+## Features
+
+- ✅ Create new notes
+- ✅ View list of all notes
+- ✅ View individual note details
+- ✅ Update existing notes
+- ✅ Delete notes
+- ✅ Optimistic updates for fast UI
+- ✅ Error handling (404, validation errors)
+- ✅ Server-side data loading and hydration
