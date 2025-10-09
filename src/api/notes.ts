@@ -37,8 +37,46 @@ export const getNote = createServerFn({ method: "GET" })
   });
 
 // add note
+export const addNote = createServerFn({ method: "POST" })
+  .inputValidator((d: { title: string; body?: string }) => d)
+  .handler(async ({ data }) => {
+    const result = await db.insert(notes).values({
+      title: data.title,
+      body: data.body ?? "",
+      // favorite: false,
+    });
+
+    const insertId = Number(result[0].insertId);
+    const newNote = await db
+      .select()
+      .from(notes)
+      .where(eq(notes.id, insertId))
+      .limit(1);
+
+    return newNote[0];
+  });
 
 // update note
+export const updateNote = createServerFn({ method: "POST" })
+  .inputValidator(
+    (d: { id: number; patch: Partial<Omit<Note, "id" | "createtAt">> }) => d
+  )
+  .handler(async ({ data }) => {
+    const result = await db
+      .update(notes)
+      .set(data.patch)
+      .where(eq(notes.id, data.id));
+
+    if (!result[0].affectedRows) throw notFound();
+
+    const updated = await db
+      .select()
+      .from(notes)
+      .where(eq(notes.id, data.id))
+      .limit(1);
+
+    return updated[0];
+  });
 
 // delete note
 
