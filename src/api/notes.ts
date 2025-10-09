@@ -79,6 +79,14 @@ export const updateNote = createServerFn({ method: "POST" })
   });
 
 // delete note
+export const deleteNote = createServerFn({ method: "POST" })
+  .inputValidator((d: number) => d)
+  .handler(async ({ data }) => {
+    const result = await db.delete(notes).where(eq(notes.id, data));
+
+    if (!result[0].affectedRows) throw notFound();
+    return { ok: true };
+  });
 
 // ==================== OLD CODE =========================
 
